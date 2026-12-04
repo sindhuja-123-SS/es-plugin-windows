@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+build/
+dist/
+*.spec.bak
+src/counter.json
+src/*.log
+src/*.log.*
+src/elasticsearch.local.cfg
+docs/baseline_output.json
