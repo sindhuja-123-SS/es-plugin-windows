@@ -8,3 +8,8 @@ src/*.log
 src/*.log.*
 src/elasticsearch.local.cfg
 docs/baseline_output.json
+build-onedir/
+dist-onedir/
+package/
+*.zip
+*.sha256
