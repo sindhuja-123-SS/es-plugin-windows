@@ -874,9 +874,22 @@ def run(param):
     result = elasticsearch_instance.metriccollector()
 
     return result
+def normalize_agent_args(argv):
+    """The Site24x7 Windows agent passes cfg values as key=value.
+    Convert them to --key value so argparse understands them.
+    Arguments already in --key value form pass through unchanged."""
+    converted = []
+    for arg in argv:
+        if not arg.startswith("-") and "=" in arg:
+            key, value = arg.split("=", 1)
+            converted.extend(["--" + key.strip(), value])
+        else:
+            converted.append(arg)
+    return converted
 
 
 if __name__ == "__main__":
+    sys.argv[1:] = normalize_agent_args(sys.argv[1:])
     hostname = "localhost"
     port = "9200"
     username = None
